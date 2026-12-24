@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ede2" />
+  <meta name="description" content="Kartu ucapan ulang tahun tema Kafe Matcha & Kopi Sore untuk Sayang" />
+  <title>Café Sayang 22 · Cozy Birthday Date</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       TEMA 7: KAFE MATCHA / KOPI SORE (COZY CAFÉ DATE)
+       Oat cream, matcha sage, espresso roast, kertas struk kafe autentik.
+       Mobile-first responsive (320px - Desktop), anti-terpotong, 100% standalone
+       ========================================================================= */
+    :root {
+      --bg-oat: #f4ede3;
+      --bg-card: #fffdf8;
+      --bg-receipt: #ffffff;
+
+      --ink: #2c221c;
+      --ink-soft: #635449;
+      --ink-muted: #938274;
+
+      --matcha: #537255;
+      --matcha-soft: rgba(83, 114, 85, 0.12);
+      --roast: #7a4b32;
+      --border: rgba(44, 34, 28, 0.13);
+
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "Space Mono", ui-monospace, monospace;
+
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-oat);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: var(--bg-oat);
+      color: var(--ink);
+      overflow-x: clip;
+      line-height: 1.68;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* =========================================================================
+       BACKGROUND KAFE AESTHETIC FULL-SCREEN (BG-CAFE.WEBP + DAUN MATCHA HALUS)
+       ========================================================================= */
+    .cafe-bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #f6efe3;
+      background-image: url("bg-cafe.webp");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    /* Overlay lembut di tengah agar kartu & teks tetap jernih terbaca tanpa menutupi ilustrasi tepi */
+    .cafe-bg-fixed::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 72% at 50% 48%, rgba(255, 250, 241, 0.42) 0%, rgba(255, 250, 241, 0.1) 62%, transparent 100%),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.22) 0%, rgba(255, 250, 240, 0.06) 45%, rgba(255, 248, 236, 0.14) 100%);
+    }
+
+    @media (max-width: 760px) {
+      .cafe-bg-fixed {
+        background-position: center 18%;
+      }
+      .cafe-bg-fixed::before {
+        background:
+          linear-gradient(180deg, rgba(255, 250, 241, 0.34) 0%, rgba(255, 250, 241, 0.22) 55%, rgba(255, 250, 241, 0.32) 100%);
+      }
+    }
+
+    /* Sinar Matahari Sore Halus Mengalir dari Jendela Kafe */
+    .cafe-sunbeam {
+      position: absolute;
+      top: -10%;
+      left: 14%;
+      width: 48vw;
+      height: 78vh;
+      background: linear-gradient(
+        132deg,
+        rgba(255, 246, 218, 0.3) 0%,
+        rgba(255, 246, 218, 0.08) 48%,
+        transparent 76%
+      );
+      transform: skewX(-16deg);
+      animation: cafeSunShift 10s ease-in-out infinite;
+    }
+    @keyframes cafeSunShift {
+      0%, 100% { opacity: 0.55; transform: skewX(-16deg) translateX(0); }
+      50% { opacity: 0.9; transform: skewX(-14deg) translateX(14px); }
+    }
+
+    /* Daun Matcha & Kilau Lembut Melayang (Pelengkap Ilustrasi Tanpa Menutupi Properti BG) */
+    .cafe-leaf-float {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.78;
+      filter: drop-shadow(0 4px 8px rgba(72, 92, 58, 0.16));
+    }
+    .cafe-leaf--1 {
+      top: 24%;
+      left: clamp(14px, 6vw, 88px);
+      width: 28px;
+      animation: cafeLeafDriftA 7.5s ease-in-out infinite;
+    }
+    .cafe-leaf--2 {
+      top: 28%;
+      right: clamp(16px, 6vw, 92px);
+      width: 26px;
+      animation: cafeLeafDriftB 8.2s ease-in-out 1.2s infinite;
+    }
+    .cafe-leaf--3 {
+      top: 52%;
+      left: clamp(18px, 4vw, 64px);
+      width: 22px;
+      animation: cafeLeafDriftB 9s ease-in-out 0.6s infinite;
+    }
+    .cafe-leaf--4 {
+      top: 50%;
+      right: clamp(18px, 4vw, 64px);
+      width: 22px;
+      animation: cafeLeafDriftA 8.6s ease-in-out 1.8s infinite;
+    }
+    @keyframes cafeLeafDriftA {
+      0%, 100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-12px) rotate(12deg); }
+    }
+    @keyframes cafeLeafDriftB {
+      0%, 100% { transform: translateY(0) rotate(12deg); }
+      50% { transform: translateY(-10px) rotate(-12deg); }
+    }
+
+    @media (max-width: 960px) {
+      .cafe-leaf--3,
+      .cafe-leaf--4 {
+        display: none;
+      }
+      .cafe-leaf--1,
+      .cafe-leaf--2 {
+        opacity: 0.48;
+        width: 22px;
+      }
+    }
+
+    #matchaCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    body.lock-scroll { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, textarea { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4.5vw, 28px);
+    }
+
+    .section { padding-block: clamp(32px, 7vw, 56px); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out); }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+    .btn-matcha {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 24px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--matcha);
+      color: #fffdf8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(56, 78, 58, 0.24);
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease;
+    }
+    .btn-matcha:hover { background: #425c44; transform: translateY(-2px); }
+
+    .btn-oat {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       HERO: CANGKIR MATCHA / LATTE ART INTERAKTIF
+       ========================================================================= */
+    .cafe-hero {
+      padding-top: clamp(28px, 6vw, 50px);
+      text-align: center;
+    }
+
+    .cafe-badge {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid rgba(83, 114, 85, 0.25);
+      color: var(--matcha);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 8vw, 3.3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      text-shadow: 0 2px 16px rgba(255, 251, 242, 0.92);
+      margin-bottom: 10px;
+    }
+    .hero-title em { display: block; font-style: italic; color: var(--matcha); }
+
+    .hero-sub {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      font-size: clamp(0.88rem, 3.5vw, 0.96rem);
+      color: #46382f;
+      text-shadow: 0 1px 12px rgba(255, 251, 242, 0.95);
+      font-weight: 500;
+    }
+
+    /* Meja Kafe Cozy Lengkap: Es Matcha Susu, Cangkir Latte Art & Bolu Matcha Interaktif */
+    .cup-card {
+      width: min(100%, 540px);
+      margin: 0 auto;
+      padding: clamp(20px, 5vw, 28px) clamp(16px, 4vw, 24px);
+      border-radius: var(--r-lg);
+      background:
+        linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 253, 248, 0.94) 66%, rgba(239, 227, 209, 0.95) 66%, rgba(226, 208, 184, 0.96) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 46px rgba(64, 46, 32, 0.14);
+    }
+
+    .cafe-table-scene {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 24px);
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+    }
+
+    /* 1. Gelas Es Matcha Susu Berlapis (Interaktif: Ketuk untuk Aduk!) */
+    .iced-matcha-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .matcha-straw {
+      width: 7px;
+      height: 28px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(90deg, #d79c6e, #f1c69d);
+      transform: translateX(10px) rotate(12deg);
+      margin-bottom: -6px;
+    }
+
+    .matcha-glass {
+      position: relative;
+      width: 68px;
+      height: 106px;
+      border-radius: 8px 8px 16px 16px;
+      border: 2.5px solid rgba(110, 96, 84, 0.28);
+      background: rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(64, 46, 32, 0.14), inset 4px 0 8px rgba(255, 255, 255, 0.65);
+    }
+
+    .matcha-layer-milk {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #fffdf9 0%, #f5ebd8 100%);
+      transition: background 0.5s ease;
+    }
+
+    .matcha-layer-green {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 12px;
+      height: 44%;
+      background: linear-gradient(180deg, #4f7748 0%, #759c67 70%, rgba(133, 170, 114, 0.72) 100%);
+      border-radius: 0 0 14px 14px;
+      transition: all 0.55s var(--ease-out);
+    }
+
+    /* Saat diaduk, susu & matcha menyatu jadi hijau lembut creamy */
+    .iced-matcha-btn.is-stirred .matcha-layer-milk {
+      background: linear-gradient(180deg, #9bbf8b 0%, #b5d2a4 100%);
+    }
+    .iced-matcha-btn.is-stirred .matcha-layer-green {
+      height: 82%;
+      background: linear-gradient(180deg, #68915c 0%, #99be88 100%);
+    }
+
+    .ice-cube {
+      position: absolute;
+      width: 17px;
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      z-index: 3;
+      animation: iceBob 3.2s ease-in-out infinite;
+    }
+    .ice-cube--1 { top: 20px; left: 10px; transform: rotate(-14deg); }
+    .ice-cube--2 { top: 28px; right: 11px; transform: rotate(16deg); animation-delay: 0.7s; }
+
+    @keyframes iceBob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -3px; }
+    }
+
+    .table-item-tag {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* 2. Cangkir Latte Art Hati Hangat */
+    .cup-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .steam-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 6px;
+      height: 24px;
+    }
+    .steam-row span {
+      width: 5px;
+      height: 20px;
+      border-radius: 99px;
+      background: rgba(147, 130, 116, 0.38);
+      filter: blur(2px);
+      animation: steamUp 2.6s ease-in-out infinite;
+    }
+    .steam-row span:nth-child(2) { animation-delay: 0.5s; height: 24px; }
+    .steam-row span:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes steamUp {
+      0%, 100% { transform: translateY(4px) scaleY(0.85); opacity: 0.25; }
+      50% { transform: translateY(-7px) scaleY(1.1); opacity: 0.72; }
+    }
+
+    .cup-saucer {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #ece2d4);
+      border: 1px solid rgba(44, 34, 28, 0.1);
+      box-shadow: 0 12px 24px rgba(64, 46, 32, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cup-saucer::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 12px;
+      border-radius: 0 8px 8px 0;
+      background: #f5eee4;
+      border: 2px solid #dfd3c2;
+      z-index: 1;
+    }
+
+    .cup-rim {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(145deg, #ffffff, #e8ded0);
+      box-shadow: 0 5px 12px rgba(44, 34, 28, 0.16);
+    }
+
+    /* 3. Bolu Matcha Interaktif (Ketuk untuk Ganti Varian Bolu Matcha!) */
+    .pastry-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.22s var(--ease-out);
+    }
+    .pastry-btn:hover { transform: translateY(-3px); }
+    .pastry-btn:active { transform: scale(0.95); }
+
+    .pastry-svg {
+      width: 92px;
+      height: 82px;
+      filter: drop-shadow(0 8px 14px rgba(64, 46, 32, 0.16));
+    }
+
+    /* Bar Menu Tasting Matcha & Bolu Matcha Mini */
+    .matcha-tasting-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 0 14px;
+    }
+    .tasting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(83, 114, 85, 0.26);
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .tasting-pill:hover,
+    .tasting-pill.is-picked {
+      background: var(--matcha);
+      border-color: var(--matcha);
+      color: #fffdf8;
+      transform: translateY(-1px);
+    }
+
+    .cup-drink {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #97b58a 0%, #688961 68%, #4d6b48 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.4s ease, transform 0.25s var(--ease-out);
+    }
+
+    .cup-btn:active .cup-drink { transform: scale(0.95) rotate(8deg); }
+
+    .cup-drink.is-oat { background: radial-gradient(circle at 40% 35%, #b6d1a5 0%, #7ea372 68%, #54754d 100%); }
+    .cup-drink.is-latte { background: radial-gradient(circle at 40% 35%, #cfa27a 0%, #9b6b49 68%, #72492d 100%); }
+    .cup-drink.is-berry { background: radial-gradient(circle at 40% 35%, #f8c4d1 0%, #df8ca3 68%, #bc627b 100%); }
+
+    /* Latte Art Hati */
+    .latte-heart {
+      width: 24px;
+      height: 24px;
+      background: #fff9f0;
+      transform: rotate(45deg);
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .latte-heart::before,
+    .latte-heart::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff9f0;
+    }
+    .latte-heart::before { left: -12px; }
+    .latte-heart::after { top: -12px; }
+
+    .drink-name { font-family: var(--font-serif); font-size: 1.25rem; color: var(--ink); margin-bottom: 4px; }
+    .drink-note { font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 16px; min-height: 40px; }
+
+    /* =========================================================================
+       STRUK KAFE MANIS + AKSI CETAK STRUK THERMAL ("ORDER #22")
+       ========================================================================= */
+    .receipt-printer-wrap {
+      width: min(100%, 426px);
+      margin: 0 auto;
+    }
+
+    .printer-slot {
+      height: 18px;
+      width: 92%;
+      margin: 0 auto -6px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, #523b2c, #2f2119);
+      box-shadow: 0 6px 14px rgba(44, 30, 20, 0.22);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .printer-slot::after {
+      content: "";
+      width: 86%;
+      height: 4px;
+      border-radius: 99px;
+      background: #140d09;
+    }
+
+    .receipt-stage {
+      overflow: hidden;
+      padding: 0 4px 16px;
+    }
+
+    .receipt {
+      width: min(100%, 404px);
+      margin: 0 auto;
+      padding: 26px 22px 24px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      border-radius: 0 0 10px 10px;
+      border: 1px solid var(--border);
+      border-top: none;
+      box-shadow: 0 18px 42px rgba(64, 46, 32, 0.14);
+      position: relative;
+      transform-origin: top center;
+    }
+
+    .receipt.is-printing {
+      animation: thermalPrint 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes thermalPrint {
+      0% { transform: translateY(-92%); opacity: 0.4; }
+      35% { transform: translateY(-56%); opacity: 0.92; }
+      70% { transform: translateY(-18%); opacity: 1; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .receipt-order-box {
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px dashed rgba(83, 114, 85, 0.38);
+    }
+
+    .receipt-order-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+      background: var(--matcha-soft);
+      color: var(--matcha);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-barcode {
+      margin: 16px auto 6px;
+      width: 72%;
+      height: 26px;
+      background: repeating-linear-gradient(
+        90deg,
+        #2c221c 0 2px,
+        transparent 2px 4px,
+        #2c221c 4px 5px,
+        transparent 5px 8px,
+        #2c221c 8px 11px,
+        transparent 11px 13px
+      );
+      opacity: 0.72;
+    }
+
+    .receipt-code {
+      text-align: center;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .receipt-toast {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--matcha);
+      min-height: 20px;
+      margin-top: 8px;
+      text-shadow: 0 1px 10px rgba(255, 252, 246, 0.95);
+    }
+
+    .hero-order-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+      border-radius: var(--r-pill);
+      background: var(--matcha-soft);
+      border: 1px solid rgba(83, 114, 85, 0.24);
+      color: var(--matcha);
+      font-size: 0.74rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    /* =========================================================================
+       STORYTELLING OVERLAY: COUNTER PESANAN KAFE MATCHA (3 BABAK)
+       ========================================================================= */
+    .cafe-story-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3.5vw, 24px);
+      background: rgba(246, 239, 227, 0.56);
+      backdrop-filter: blur(7px);
+      transition: opacity 0.45s var(--ease-out), visibility 0.45s var(--ease-out);
+    }
+    .cafe-story-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .story-card {
+      width: min(100%, 480px);
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: clamp(22px, 5vw, 32px) clamp(18px, 4.5vw, 28px);
+      border-radius: var(--r-lg);
+      background: rgba(255, 253, 248, 0.96);
+      border: 1.5px solid rgba(83, 114, 85, 0.22);
+      box-shadow: 0 26px 64px rgba(56, 40, 26, 0.22);
+      text-align: center;
+    }
+
+    .story-step { display: none; animation: storyFadeIn 0.36s var(--ease-out) forwards; }
+    .story-step.is-active { display: block; }
+    @keyframes storyFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: var(--matcha-soft);
+      color: var(--matcha);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 6vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .story-title em { color: var(--matcha); font-style: italic; }
+
+    .barista-bubble {
+      margin: 12px 0 18px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: #f5eee2;
+      border: 1px solid rgba(83, 114, 85, 0.16);
+      font-size: 0.87rem;
+      color: #46382f;
+      line-height: 1.62;
+      text-align: left;
+    }
+    .barista-bubble strong { color: var(--matcha); }
+
+    .story-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .story-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--matcha);
+      margin-bottom: 8px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-chip {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+    }
+    .choice-chip:hover { border-color: var(--matcha); transform: translateY(-1px); }
+    .choice-chip.is-selected {
+      background: var(--matcha);
+      border-color: var(--matcha);
+      color: #fffdf8;
+      box-shadow: 0 6px 14px rgba(64, 94, 67, 0.22);
+    }
+
+    .story-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fffdf8;
+      color: var(--ink);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .story-input:focus { border-color: var(--matcha); background: #ffffff; }
+
+    .story-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .story-skip-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Step 3: Animasi Barista Meracik */
+    .brew-stage {
+      padding: 10px 4px 6px;
+    }
+    .brew-icon {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--matcha-soft);
+      border: 2px dashed rgba(83, 114, 85, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      animation: brewPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes brewPulse {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.07) rotate(5deg); }
+    }
+    .brew-progress {
+      width: 100%;
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(83, 114, 85, 0.14);
+      overflow: hidden;
+      margin: 14px 0 10px;
+    }
+    .brew-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #65915b, #8cb87d, #537255);
+      transition: width 0.55s var(--ease-out);
+    }
+    .brew-status {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      min-height: 24px;
+    }
+    .brew-summary {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--matcha);
+    }
+
+    .receipt-head {
+      text-align: center;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed rgba(44, 34, 28, 0.25);
+    }
+    .receipt-head h2 { font-size: 1.05rem; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .receipt-head p { font-size: 0.7rem; color: var(--ink-muted); }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 0.78rem;
+      border-bottom: 1px dotted rgba(44, 34, 28, 0.16);
+    }
+    .receipt-row span:last-child { color: var(--matcha); font-weight: 700; white-space: nowrap; }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed rgba(44, 34, 28, 0.25);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       GALERI MEJA KAFE (POTRET SAYANG + MOMEN BERSAMA)
+       ========================================================================= */
+    .section-header { text-align: center; margin-bottom: 22px; }
+    .section-kicker { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--matcha); margin-bottom: 6px; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(1.7rem, 6.2vw, 2.35rem); font-weight: 600; margin-bottom: 8px; }
+    .section-desc { font-size: 0.88rem; color: var(--ink-soft); max-width: 430px; margin: 0 auto; }
+
+    .cafe-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+    .cafe-tab {
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cafe-tab.is-active { background: var(--matcha); color: #fffdf8; }
+
+    .cafe-track {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      padding: 12px 16px 20px;
+      margin-inline: calc(clamp(16px, 4.5vw, 28px) * -1);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cafe-track::-webkit-scrollbar { display: none; }
+
+    .cafe-photo-card {
+      flex: 0 0 min(78vw, 276px);
+      scroll-snap-align: center;
+      padding: 11px 11px 16px;
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 28px rgba(64, 46, 32, 0.1);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cafe-photo { width: 100%; aspect-ratio: 4 / 4.7; border-radius: 12px; overflow: hidden; background: #e8dfd2; margin-bottom: 10px; }
+    .cafe-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .cafe-meta { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--matcha); margin-bottom: 3px; }
+    .cafe-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; }
+    .cafe-cap { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; border: none; background: rgba(83, 114, 85, 0.25); padding: 0; cursor: pointer; transition: width 0.24s ease; }
+    .dot.is-active { width: 22px; background: var(--matcha); }
+
+    @media (min-width: 720px) {
+      .cafe-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; overflow: visible; padding: 8px 0 0; margin-inline: 0; }
+      .cafe-photo-card { flex: unset; grid-column: span 2; }
+      .cafe-photo-card:nth-child(4) { grid-column: 2 / span 2; }
+      .cafe-photo-card:nth-child(5) { grid-column: 4 / span 2; }
+      .dots { display: none; }
+    }
+
+    /* =========================================================================
+       KARTU SURAT & MAKE A WISH
+       ========================================================================= */
+    .coaster-letter {
+      padding: clamp(24px, 5.5vw, 42px);
+      border-radius: var(--r-lg);
+      background: rgba(255, 253, 248, 0.93);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 16px 38px rgba(64, 46, 32, 0.12);
+    }
+
+    .coaster-sal { font-family: var(--font-serif); font-style: italic; font-size: 1.5rem; color: var(--matcha); margin-bottom: 14px; }
+    .coaster-body { display: flex; flex-direction: column; gap: 14px; font-size: 0.95rem; color: #3d3028; line-height: 1.84; }
+
+    .wish-card {
+      padding: clamp(24px, 5.5vw, 38px);
+      border-radius: var(--r-lg);
+      background: rgba(255, 253, 248, 0.93);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      text-align: center;
+      box-shadow: 0 16px 38px rgba(64, 46, 32, 0.12);
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 114px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-oat);
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+    .wish-textarea:focus { border-color: var(--matcha); background: #fff; }
+
+    .wish-error { min-height: 20px; margin-top: 6px; font-size: 0.8rem; color: var(--roast); opacity: 0; }
+    .wish-error.is-visible { opacity: 1; }
+
+    .wish-done { display: none; margin-top: 16px; padding: 20px 16px; border-radius: var(--r-md); background: var(--matcha-soft); border: 1px dashed rgba(83, 114, 85, 0.4); }
+    .wish-done.is-visible { display: block; }
+    .wish-done h3 { font-family: var(--font-serif); font-size: 1.4rem; color: var(--matcha); margin-bottom: 8px; }
+    .wish-done p { font-style: italic; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 16px; white-space: pre-line; }
+    .wish-done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .footer { text-align: center; padding: 24px 12px 4px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+
+    .music-fab {
+      position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50;
+      display: inline-flex; align-items: center; gap: 9px; max-width: calc(100vw - 28px);
+      padding: 8px 14px 8px 9px; border-radius: var(--r-pill); border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.96); color: var(--ink); box-shadow: 0 10px 26px rgba(64, 46, 32, 0.18); cursor: pointer;
+    }
+    .music-fab-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--matcha); color: #fffdf8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .music-fab-info { display: flex; flex-direction: column; text-align: left; overflow: hidden; }
+    .music-fab-status { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--matcha); }
+    .music-fab-title { font-size: 0.74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+
+    /* Lightbox Mobile-Safe */
+    .lightbox { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(34, 24, 18, 0.88); opacity: 0; visibility: hidden; transition: opacity 0.24s ease, visibility 0.24s ease; }
+    .lightbox.is-open { opacity: 1; visibility: visible; }
+    .lightbox-dialog { width: min(100%, 420px); max-height: 92dvh; overflow-y: auto; border-radius: var(--r-lg); background: var(--bg-card); color: var(--ink); padding: 12px 14px 16px; }
+    .lightbox-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .lightbox-count { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); }
+    .lightbox-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-oat); color: var(--ink); cursor: pointer; }
+    .lightbox-stage { overflow: hidden; border-radius: 12px; }
+    .lightbox-imgwrap { width: 100%; aspect-ratio: 4 / 4.6; max-height: 52dvh; border-radius: 12px; overflow: hidden; background: #e8dfd2; touch-action: pan-y; transition: transform 0.28s var(--ease-out), opacity 0.22s ease; }
+    .lightbox-imgwrap.is-dragging { transition: none; }
+    .lightbox-imgwrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .lightbox-caption { padding: 12px 4px 4px; text-align: center; }
+    .lightbox-meta { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--matcha); }
+    .lightbox-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; margin: 3px 0; }
+    .lightbox-desc { font-size: 0.85rem; color: var(--ink-soft); }
+    .lightbox-nav { display: flex; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .lightbox-navbtn { flex: 1; padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--border); background: transparent; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+
+    /* =========================================================================
+       ANIMASI TYPEWRITER KARTU UCAPAN
+       ========================================================================= */
+    .coaster-letter {
+      --tw-accent: #4e7356;
+      --tw-border: rgba(78, 115, 86, 0.32);
+      --tw-bg: rgba(78, 115, 86, 0.08);
+      --tw-muted: #6d5b4d;
+    }
+    .tw-pending { display: none !important; }
+    .tw-typing::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      background-color: var(--tw-accent, currentColor);
+      animation: twCursorBlink 0.72s steps(1) infinite;
+    }
+    @keyframes twCursorBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+    .tw-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--tw-border, rgba(128, 128, 128, 0.28));
+    }
+    .tw-status { font-size: 0.74rem; letter-spacing: 0.04em; color: var(--tw-muted, currentColor); opacity: 0.85; }
+    .tw-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--tw-border, rgba(128, 128, 128, 0.35));
+      background: var(--tw-bg, rgba(128, 128, 128, 0.08));
+      color: var(--tw-accent, currentColor);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .tw-btn:hover { transform: translateY(-1px); }
+  </style>
+</head>
+<body class="lock-scroll">
+  <!-- BACKGROUND KAFE AESTHETIC FULL-SCREEN (BG-CAFE.WEBP + SINAR MATAHARI & DAUN MATCHA HALUS) -->
+  <div class="cafe-bg-fixed" aria-hidden="true">
+    <div class="cafe-sunbeam"></div>
+    <svg class="cafe-leaf-float cafe-leaf--1" viewBox="0 0 36 36">
+      <path d="M6 28 Q8 8 30 6 Q26 26 6 28 Z" fill="#6b945e" stroke="#476a40" stroke-width="1.4" />
+      <path d="M8 26 Q18 16 28 8" stroke="#c3deb3" stroke-width="1.2" fill="none" stroke-linecap="round" />
+    </svg>
+    <svg class="cafe-leaf-float cafe-leaf--2" viewBox="0 0 36 36">
+      <path d="M30 28 Q28 8 6 6 Q10 26 30 28 Z" fill="#7ba66d" stroke="#4c7042" stroke-width="1.4" />
+      <path d="M28 26 Q18 16 8 8" stroke="#c3deb3" stroke-width="1.2" fill="none" stroke-linecap="round" />
+    </svg>
+    <svg class="cafe-leaf-float cafe-leaf--3" viewBox="0 0 28 28">
+      <path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#e8be6b" opacity="0.82" />
+    </svg>
+    <svg class="cafe-leaf-float cafe-leaf--4" viewBox="0 0 28 28">
+      <path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#e8be6b" opacity="0.82" />
+    </svg>
+  </div>
+
+  <canvas id="matchaCanvas" aria-hidden="true"></canvas>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- STORYTELLING COUNTER KAFE (BABAK 1: SAPAAN -> BABAK 2: PESAN MENU -> BABAK 3: RACIK) -->
+  <section id="cafeStoryOverlay" class="cafe-story-overlay" aria-label="Counter Pesanan Café Sayang">
+    <div class="story-card">
+      <!-- BABAK 1: MASUK PINTU KAFE -->
+      <div id="storyStep1" class="story-step is-active">
+        <span class="story-kicker">🔔 Ding-Dong · Café Sayang · Table 22</span>
+        <h2 class="story-title">Selamat Datang di Kafe Kita, <em>Sayang</em></h2>
+        <div class="barista-bubble">
+          <strong>Barista (Pacar Kamu):</strong><br />
+          “Selamat ulang tahun yang ke-22, Sayang! Duduk dulu yuk. Sebelum kita buka kartu ucapan dan melihat kenangan kita di Meja #22, pesan minuman &amp; bolu matcha favoritmu dulu ya.”
+        </div>
+        <div class="story-actions">
+          <button type="button" id="storyEnterBtn" class="btn-matcha">Masuk &amp; Pesan di Counter →</button>
+          <button type="button" id="storySkipBtn" class="story-skip-btn">Langsung ke Meja #22</button>
+        </div>
+      </div>
+
+      <!-- BABAK 2: PESAN MINUMAN & BOLU MATCHA -->
+      <div id="storyStep2" class="story-step">
+        <span class="story-kicker">Counter Order · Meja #22</span>
+        <h2 class="story-title">Mau Pesan Apa Hari Ini?</h2>
+
+        <div class="story-group">
+          <span class="story-label">1. Pilih atau Sebutkan Minuman Favoritmu</span>
+          <div class="choice-grid" id="drinkChoiceGrid">
+            <button type="button" class="choice-chip is-selected" data-drink-idx="1" data-drink-label="Iced Matcha Oat Latte">🧋 Iced Matcha Oat</button>
+            <button type="button" class="choice-chip" data-drink-idx="0" data-drink-label="Warm Ceremonial Matcha">🍵 Warm Matcha Latte</button>
+            <button type="button" class="choice-chip" data-drink-idx="3" data-drink-label="Strawberry Cream Matcha">🍓 Strawberry Matcha</button>
+            <button type="button" class="choice-chip" data-drink-idx="2" data-drink-label="Caramel Oat Latte">☕ Caramel Oat Latte</button>
+          </div>
+          <input type="text" id="customDrinkInput" class="story-input" maxlength="46" placeholder="Atau ketik minuman favoritmu sendiri (opsional)..." />
+        </div>
+
+        <div class="story-group">
+          <span class="story-label">2. Pilih Tingkat Manis</span>
+          <div class="choice-row" id="sweetChoiceRow">
+            <button type="button" class="choice-chip is-selected" data-sweet="Less Sugar (kamu udah manis)">Less Sugar (kamu udah manis 🤭)</button>
+            <button type="button" class="choice-chip" data-sweet="Normal Sweet">Normal Sweet</button>
+            <button type="button" class="choice-chip" data-sweet="Extra Sweet">Extra Sweet</button>
+          </div>
+        </div>
+
+        <div class="story-group">
+          <span class="story-label">3. Pilih Bolu Matcha Pendamping</span>
+          <div class="choice-row" id="cakeChoiceRow">
+            <button type="button" class="choice-chip is-selected" data-cake-idx="0" data-cake-label="Bolu Gulung Matcha Krim">🍰 Bolu Gulung Matcha</button>
+            <button type="button" class="choice-chip" data-cake-idx="1" data-cake-label="Bolu Matcha Chiffon Glaze">🎂 Bolu Matcha Chiffon</button>
+            <button type="button" class="choice-chip" data-cake-idx="2" data-cake-label="Bolu Matcha Lapis Stroberi">🍓 Matcha Layer Cake</button>
+          </div>
+        </div>
+
+        <div class="story-actions">
+          <button type="button" id="storyOrderBtn" class="btn-matcha">Kirim Pesanan ke Barista →</button>
+        </div>
+      </div>
+
+      <!-- BABAK 3: BARISTA MERACIK PESANAN -->
+      <div id="storyStep3" class="story-step">
+        <span class="story-kicker">Barista Sedang Meracik...</span>
+        <div class="brew-stage">
+          <div id="brewIcon" class="brew-icon">🍵</div>
+          <h2 class="story-title">Sebentar ya, <em>Sayang</em></h2>
+          <div class="brew-progress"><div id="brewFill" class="brew-progress-fill"></div></div>
+          <p id="brewStatus" class="brew-status">Mengocok bubuk matcha dengan chasen bambu...</p>
+          <p id="brewSummary" class="brew-summary"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- HERO: MEJA KAFE & CANGKIR INTERAKTIF -->
+    <header class="cafe-hero container">
+      <span class="cafe-badge">Café Sayang · Table 22 · 20 Jan</span>
+      <h1 class="hero-title">Happy Birthday, <em>Sayang</em></h1>
+      <p class="hero-sub">
+        Duduk santai di sudut kafe matcha favorit kita. Ketuk es matcha susu, cangkir latte art, atau bolu matcha di meja untuk kejutan manis ulang tahunmu.
+      </p>
+
+      <div class="cup-card">
+        <div id="heroOrderPill" class="hero-order-pill">🍵 Pesanan Meja #22 · Iced Matcha Oat &amp; Bolu Gulung</div>
+        <div class="cafe-table-scene">
+          <!-- 1. Segelas Es Matcha Susu Berlapis (Ketuk untuk Aduk!) -->
+          <button type="button" id="icedMatchaBtn" class="iced-matcha-btn" aria-label="Aduk es matcha susu">
+            <div class="matcha-straw" aria-hidden="true"></div>
+            <div class="matcha-glass">
+              <div class="matcha-layer-milk"></div>
+              <div class="matcha-layer-green"></div>
+              <div class="ice-cube ice-cube--1"></div>
+              <div class="ice-cube ice-cube--2"></div>
+            </div>
+            <span id="icedMatchaTag" class="table-item-tag">Iced Matcha</span>
+          </button>
+
+          <!-- 2. Cangkir Latte Art Hati Hangat -->
+          <button type="button" id="cupBtn" class="cup-btn" aria-label="Ganti minuman cangkir kafe">
+            <div class="steam-row" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="cup-saucer">
+              <div class="cup-rim">
+                <div id="cupDrink" class="cup-drink">
+                  <div class="latte-heart"></div>
+                </div>
+              </div>
+            </div>
+            <span id="cupTag" class="table-item-tag">Matcha Latte</span>
+          </button>
+
+          <!-- 3. Bolu Matcha Interaktif (Ketuk untuk Ganti Varian Bolu Matcha!) -->
+          <button type="button" id="cakeBtn" class="pastry-btn" aria-label="Ganti varian bolu matcha">
+            <svg id="cakeSvg" class="pastry-svg" viewBox="0 0 110 92">
+              <!-- Default: Bolu Gulung Matcha -->
+              <ellipse cx="55" cy="74" rx="46" ry="12" fill="#fffdf9" stroke="#d8c7b0" stroke-width="2" />
+              <path d="M24 44 Q24 26 52 26 H78 Q92 26 92 48 Q92 68 74 68 H40 Z" fill="#577f4d" stroke="#3e6136" stroke-width="1.8" />
+              <ellipse cx="44" cy="49" rx="23" ry="20" fill="#77a368" stroke="#45693c" stroke-width="2" />
+              <path d="M44 49 C44 43 53 43 53 49 C53 57 36 58 34 49 C32 37 55 34 60 46" fill="none" stroke="#fff9ee" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="62" cy="26" rx="11" ry="4.5" fill="#fffdf8" />
+              <path d="M62 13 Q68 13 67 22 Q62 26 57 22 Q56 13 62 13 Z" fill="#d94862" />
+              <path d="M59 13 Q62 9 65 13" stroke="#4f7446" stroke-width="2" fill="none" stroke-linecap="round" />
+            </svg>
+            <span id="cakeTag" class="table-item-tag">Bolu Gulung</span>
+          </button>
+        </div>
+
+        <!-- Bar Tasting Matcha & Bolu Matcha Interaktif -->
+        <div class="matcha-tasting-row">
+          <button type="button" class="tasting-pill" data-title="Ceremonial Matcha Latte" data-note="“Bubuk matcha Uji lembut dikocok dengan chasen bambu — tenang, hangat, dan bikin betah berlama-lama sama kamu.”">🍵 Matcha Uji</button>
+          <button type="button" class="tasting-pill" data-title="Bolu Gulung Matcha Krim" data-note="“Bolu matcha super lembut isi krim vanila segar — manisnya pas kayak senyum kamu di usia ke-22!”">🍰 Bolu Gulung</button>
+          <button type="button" class="tasting-pill" data-title="Bolu Matcha Chiffon" data-note="“Bolu matcha chiffon empuk beraroma teh hijau — cocok dinikmati sore ini bareng lagu favorit kita.”">🎂 Bolu Chiffon</button>
+          <button type="button" class="tasting-pill" data-title="Iced Oat Matcha Cloud" data-note="“Susu oat dingin bertemu krim matcha tebal — segar dan romantis untuk hari spesialmu, Sayang!”">🧋 Matcha Oat</button>
+        </div>
+
+        <h2 id="drinkName" class="drink-name">Matcha Latte &amp; Bolu Gulung Matcha</h2>
+        <p id="drinkNote" class="drink-note">“Ketuk es matcha untuk mengaduk, ketuk cangkir untuk ganti rasa, atau ketuk bolu matcha untuk ganti kue!”</p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          <button type="button" id="heroPlayBtn" class="btn-matcha">Putar Lagu Kafe</button>
+          <a href="#struk" class="btn-oat">Lihat &amp; Cetak Struk</a>
+          <button type="button" id="reorderStoryBtn" class="btn-oat">↻ Pesan Ulang</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STRUK KAFE + AKSI CETAK STRUK THERMAL -->
+    <section id="struk" class="section container">
+      <div class="receipt-printer-wrap reveal">
+        <div class="printer-slot" aria-hidden="true"></div>
+        <div class="receipt-stage">
+          <div id="receiptPaper" class="receipt">
+            <div class="receipt-head">
+              <h2>CAFÉ SAYANG · ORDER #22</h2>
+              <p>20 JANUARI · BARISTA: PACAR KAMU</p>
+            </div>
+            <div id="receiptOrderItems" class="receipt-order-box">
+              <span class="receipt-order-badge">PESANAN COUNTER SAYANG</span>
+              <div class="receipt-row"><span id="rcDrinkRow">1x Iced Matcha Oat Latte</span><span id="rcSweetRow">LESS SUGAR</span></div>
+              <div class="receipt-row"><span id="rcCakeRow">1x Bolu Gulung Matcha Krim</span><span>GRATIS ✦</span></div>
+            </div>
+            <div class="receipt-row"><span>1x Senyum Paling Manis</span><span>100%</span></div>
+            <div class="receipt-row"><span>1x Obrolan Hangat Berjam-jam</span><span>TAK TERHINGGA</span></div>
+            <div class="receipt-row"><span>1x Rasa Tenang Saat Bersama</span><span>SELALU</span></div>
+            <div class="receipt-row"><span>1x Doa Sehat &amp; Bahagia</span><span>TIAP HARI</span></div>
+            <div class="receipt-row"><span>1x Usia Baru ke-22</span><span>SPESIAL</span></div>
+            <div class="receipt-total">
+              <span>TOTAL</span>
+              <span>PAID WITH LOVE</span>
+            </div>
+            <div class="receipt-barcode" aria-hidden="true"></div>
+            <p class="receipt-code">TABLE-022 · 20-01 · SPECIAL EDITION</p>
+          </div>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" id="reprintReceiptBtn" class="btn-matcha">🖨️ Cetak Ulang Struk</button>
+          <button type="button" id="downloadReceiptBtn" class="btn-oat">⬇ Simpan Struk (PNG)</button>
+        </div>
+        <p id="receiptToast" class="receipt-toast" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- GALERI MEJA KAFE -->
+    <section class="section container">
+      <div class="section-header reveal">
+        <p class="section-kicker">Photo Menu</p>
+        <h2 class="section-title">Potret &amp; Momen Kafe Kita</h2>
+        <p class="section-desc">Pilih menu foto di bawah lalu ketuk foto untuk melihat lebih jelas.</p>
+
+        <div class="cafe-tabs" role="tablist">
+          <button type="button" class="cafe-tab is-active" data-tab="personal" role="tab" aria-selected="true">Potret Sayang</button>
+          <button type="button" class="cafe-tab" data-tab="together" role="tab" aria-selected="false">Momen Bersama</button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div id="cafeTrack" class="cafe-track" role="region" aria-label="Galeri foto kafe"></div>
+        <div id="cafeDots" class="dots"></div>
+      </div>
+    </section>
+
+    <!-- SURAT DI BAWAH TATAKAN GELAS -->
+    <section class="section container">
+      <article class="coaster-letter reveal">
+        <h2 class="coaster-sal">Catatan Kecil untuk Sayang,</h2>
+        <div class="coaster-body">
+          <p id="coasterFirstPara">Selamat ulang tahun yang ke-22, Sayang. Kalau ada tempat paling nyaman buat duduk lama sambil bercerita tentang apa saja, tempat itu selalu ada di dekatmu.</p>
+          <p>Terima kasih sudah tumbuh dengan begitu lembut, sabar, dan penuh kehangatan. Terima kasih untuk setiap sore yang menyenangkan, tawa kecil, dan waktu yang kita bagi bersama.</p>
+          <p>Semoga di usia ke-22 ini langkahmu selalu dimudahkan, kesehatan selalu menjagamu, dan semua hal baik yang kamu doakan segera datang menghampiri.</p>
+          <p style="font-family:var(--font-serif); font-style:italic; font-size:1.5rem; color:var(--matcha); margin-top:4px;">— Dengan sepenuh hati, Pacar Kamu</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- MAKE A WISH -->
+    <section class="section container">
+      <div class="wish-card reveal">
+        <p class="section-kicker">Special Order</p>
+        <h2 class="section-title">Pesan Harapanmu di Usia ke-22</h2>
+        <p class="section-desc">Tulis harapan terbaikmu hari ini, lalu kirim ke WhatsApp Pacar Kamu.</p>
+
+        <form id="wishForm" novalidate>
+          <textarea id="wishInput" class="wish-textarea" placeholder="Tulis harapan atau wish kamu di sini..." maxlength="800"></textarea>
+          <p id="wishError" class="wish-error" role="alert">Tulis sedikit harapanmu dulu ya.</p>
+          <button type="submit" class="btn-matcha" style="margin-top:6px;">Kirim Pesanan Wish</button>
+        </form>
+
+        <div id="wishDone" class="wish-done" aria-live="polite">
+          <h3>Semoga semua harapanmu terwujud</h3>
+          <p id="wishDoneQuote"></p>
+          <div class="wish-done-actions">
+            <a id="waWishLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-matcha">Kirim ke WhatsApp Pacar Kamu</a>
+            <button type="button" id="editWishBtn" class="btn-oat">Ubah Harapan</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">CAFÉ SAYANG 22 · BREWED WITH LOVE BY PACAR KAMU</footer>
+    </section>
+  </main>
+
+  <button type="button" id="musicFab" class="music-fab" aria-label="Putar atau jeda musik" aria-pressed="false">
+    <span id="musicFabDot" class="music-fab-dot" aria-hidden="true">▶</span>
+    <span class="music-fab-info">
+      <span id="musicFabStatus" class="music-fab-status">Putar Lagu</span>
+      <span class="music-fab-title">I Think They Call This Love</span>
+    </span>
+  </button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lbCount" class="lightbox-count">1 / 5</span>
+        <button type="button" id="lbClose" class="lightbox-close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <div id="lbImgWrap" class="lightbox-imgwrap"><img id="lbImg" src="" alt="" /></div>
+      </div>
+      <div class="lightbox-caption">
+        <p id="lbMeta" class="lightbox-meta"></p>
+        <h3 id="lbTitle" class="lightbox-title"></h3>
+        <p id="lbDesc" class="lightbox-desc"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lbPrev" class="lightbox-navbtn">← Sebelumnya</button>
+        <button type="button" id="lbNext" class="lightbox-navbtn">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAFE_CONFIG = {
+      recipientName: "Sayang",
+      age: 22,
+      senderName: "Pacar Kamu",
+      whatsappNumber: "6281234567890",
+
+      drinks: [
+        { cls: "", tag: "Matcha Latte", name: "Warm Matcha Latte", note: "“Tenang, hangat, dan selalu bikin hari terasa lebih baik — persis seperti kamu.”" },
+        { cls: "is-oat", tag: "Oat Matcha", name: "Creamy Oat Matcha Cloud", note: "“Lembutnya susu oat + aroma matcha segar, spesial untuk hari ulang tahunmu ke-22.”" },
+        { cls: "is-latte", tag: "Caramel Latte", name: "Caramel Oat Latte", note: "“Manisnya pas, bikin betah duduk lama sambil dengar semua ceritamu.”" },
+        { cls: "is-berry", tag: "Berry Matcha", name: "Strawberry Cream Matcha", note: "“Segar, manis, dan penuh senyum untuk merayakan usia ke-22 Sayang!”" }
+      ],
+
+      cakes: [
+        {
+          tag: "Bolu Gulung",
+          name: "Bolu Gulung Matcha Krim",
+          note: "“Bolu gulung matcha lembut isi krim vanila & stroberi manis — favorit buat merayakan ulang tahunmu!”",
+          svg: '<ellipse cx="55" cy="74" rx="46" ry="12" fill="#fffdf9" stroke="#d8c7b0" stroke-width="2" /><path d="M24 44 Q24 26 52 26 H78 Q92 26 92 48 Q92 68 74 68 H40 Z" fill="#577f4d" stroke="#3e6136" stroke-width="1.8" /><ellipse cx="44" cy="49" rx="23" ry="20" fill="#77a368" stroke="#45693c" stroke-width="2" /><path d="M44 49 C44 43 53 43 53 49 C53 57 36 58 34 49 C32 37 55 34 60 46" fill="none" stroke="#fff9ee" stroke-width="5" stroke-linecap="round" /><ellipse cx="62" cy="26" rx="11" ry="4.5" fill="#fffdf8" /><path d="M62 13 Q68 13 67 22 Q62 26 57 22 Q56 13 62 13 Z" fill="#d94862" /><path d="M59 13 Q62 9 65 13" stroke="#4f7446" stroke-width="2" fill="none" stroke-linecap="round" />'
+        },
+        {
+          tag: "Bolu Chiffon",
+          name: "Bolu Matcha Chiffon Glaze",
+          note: "“Bolu matcha chiffon super fluffy dengan lelehan krim teh hijau — selembut perhatianmu setiap hari.”",
+          svg: '<ellipse cx="55" cy="75" rx="46" ry="12" fill="#efe0cb" stroke="#ccb08d" stroke-width="2" /><path d="M24 67 L86 67 L82 37 L28 37 Z" fill="#7ca86e" stroke="#4c7042" stroke-width="1.8" stroke-linejoin="round" /><rect x="26" y="51" width="58" height="6" fill="#fffaf0" /><path d="M27 37 Q55 29 83 37 L83 45 Q75 52 70 44 Q62 53 55 44 Q46 52 38 44 Q31 50 27 43 Z" fill="#4f7845" /><circle cx="55" cy="30" r="8" fill="#fffdf8" /><path d="M55 16 Q61 16 60 25 Q55 29 50 25 Q49 16 55 16 Z" fill="#d94862" />'
+        },
+        {
+          tag: "Matcha Layer",
+          name: "Bolu Matcha Lapis Stroberi",
+          note: "“Tiga lapis bolu matcha & krim stroberi manis — semoga babak ke-22 penuh lapisan kebahagiaan!”",
+          svg: '<ellipse cx="55" cy="74" rx="46" ry="12" fill="#fffdf9" stroke="#d8c7b0" stroke-width="2" /><path d="M20 66 L86 66 L80 35 L25 43 Z" fill="#9cc08b" stroke="#537255" stroke-width="1.6" /><path d="M22 55 L83 52 L84 58 L21 61 Z" fill="#fff9f0" /><path d="M24 45 Q52 34 80 35 Q68 44 24 45 Z" fill="#fffdf9" /><path d="M52 19 Q60 19 59 31 Q53 36 47 31 Q46 19 52 19 Z" fill="#d94862" /><path d="M49 19 Q53 14 57 19" stroke="#537255" stroke-width="2.4" fill="none" stroke-linecap="round" />'
+        }
+      ],
+
+      personalPhotos: [
+        { file: "foto pribadi/foto1.webp", label: "Menu 01", title: "Pesona yang Tenang", caption: "Manis dan hangat seperti sore yang tenang." },
+        { file: "foto pribadi/foto2.webp", label: "Menu 02", title: "Tatapan Favorit", caption: "Selalu jadi alasan untuk tersenyum sendiri." },
+        { file: "foto pribadi/foto3.webp", label: "Menu 03", title: "Cahaya Sore", caption: "Semoga hari-harimu selalu sehangat cahaya ini." },
+        { file: "foto pribadi/foto4.webp", label: "Menu 04", title: "Santai Apa Adanya", caption: "Paling nyaman saat kamu jadi dirimu sendiri." },
+        { file: "foto pribadi/foto5.webp", label: "Menu 05", title: "Usia ke-22", caption: "Selamat merayakan tahun baru yang manis, Sayang." }
+      ],
+
+      togetherPhotos: [
+        { file: "FOTO MOMENT/moment1.webp", label: "Date 01", title: "Awal Cerita Kita", caption: "Obrolan ringan yang selalu bikin kangen." },
+        { file: "FOTO MOMENT/moment2.webp", label: "Date 02", title: "Jalan Sore Berdua", caption: "Selalu seru ke mana pun kita pergi bersama." },
+        { file: "FOTO MOMENT/moment3.webp", label: "Date 03", title: "Tawa Favorit", caption: "Momen sederhana yang terasa istimewa." },
+        { file: "FOTO MOMENT/moment4.webp", label: "Date 04", title: "Waktu Cepat Berlalu", caption: "Duduk berdua denganmu tidak pernah terasa lama." },
+        { file: "FOTO MOMENT/moment5.webp", label: "Date 05", title: "Next Café Date", caption: "Masih banyak tempat kopi dan cerita baru menunggu kita." }
+      ]
+    };
+
+    (() => {
+      const qs = (s) => document.querySelector(s);
+      const qsa = (s) => Array.from(document.querySelectorAll(s));
+      const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      qsa(".reveal").forEach((el) => io.observe(el));
+
+      // Partikel Daun Matcha & Kilau Emas Halus (Canvas Ringan)
+      const mCanvas = qs("#matchaCanvas"), mCtx = mCanvas ? mCanvas.getContext("2d") : null;
+      let mParticles = [], mRaf = null;
+      function resizeMatchaCanvas() {
+        if (!mCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        mCanvas.width = Math.floor(innerWidth * dpr);
+        mCanvas.height = Math.floor(innerHeight * dpr);
+        if (mCtx) mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function burstMatchaSparkles(count = 26) {
+        if (!mCanvas || !mCtx) return;
+        resizeMatchaCanvas();
+        const colors = ["#5f8a54", "#86b078", "#b9d5a8", "#e8c07d", "#f5a5b8"];
+        for (let i = 0; i < count; i++) {
+          mParticles.push({
+            x: innerWidth * (0.2 + Math.random() * 0.6),
+            y: innerHeight * (0.28 + Math.random() * 0.25),
+            vx: (Math.random() - 0.5) * 2.8,
+            vy: -1.8 - Math.random() * 2.6,
+            size: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.14,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+        if (!mRaf) tickMatchaParticles();
+      }
+      function tickMatchaParticles() {
+        if (!mCtx) return;
+        mCtx.clearRect(0, 0, innerWidth, innerHeight);
+        mParticles.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.vr; p.alpha -= 0.013;
+          mCtx.save();
+          mCtx.globalAlpha = Math.max(0, p.alpha);
+          mCtx.translate(p.x, p.y);
+          mCtx.rotate(p.rot);
+          mCtx.fillStyle = p.color;
+          mCtx.beginPath();
+          mCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          mCtx.fill();
+          mCtx.restore();
+        });
+        mParticles = mParticles.filter((p) => p.alpha > 0.02);
+        if (mParticles.length) mRaf = requestAnimationFrame(tickMatchaParticles);
+        else { mRaf = null; mCtx.clearRect(0, 0, innerWidth, innerHeight); }
+      }
+      window.addEventListener("resize", resizeMatchaCanvas);
+
+      // Gelas Es Matcha Susu Interaktif (Aduk susu + matcha)
+      const cupDrink = qs("#cupDrink"), cupTag = qs("#cupTag"), drinkName = qs("#drinkName"), drinkNote = qs("#drinkNote");
+      const icedMatchaBtn = qs("#icedMatchaBtn"), icedMatchaTag = qs("#icedMatchaTag");
+      if (icedMatchaBtn) {
+        icedMatchaBtn.addEventListener("click", () => {
+          const stirred = icedMatchaBtn.classList.toggle("is-stirred");
+          icedMatchaTag.textContent = stirred ? "Sudah Diaduk!" : "Iced Matcha";
+          drinkName.textContent = stirred ? "Creamy Iced Matcha Latte" : "Layered Iced Matcha Milk";
+          drinkNote.textContent = stirred
+            ? "“Matcha dan susunya sudah menyatu manis — sama cocoknya kayak kita berdua.”"
+            : "“Lapisan susu creamy dan matcha segar, siap dinikmati di ulang tahun ke-22!”";
+          burstMatchaSparkles(18);
+        });
+      }
+
+      // Cangkir Interaktif (Ganti Minuman saat diketuk)
+      let drinkIdx = 0;
+      qs("#cupBtn").addEventListener("click", () => {
+        drinkIdx = (drinkIdx + 1) % CAFE_CONFIG.drinks.length;
+        const d = CAFE_CONFIG.drinks[drinkIdx];
+        cupDrink.className = `cup-drink ${d.cls}`.trim();
+        if (cupTag) cupTag.textContent = d.tag;
+        drinkName.textContent = d.name;
+        drinkNote.textContent = d.note;
+        burstMatchaSparkles(16);
+      });
+
+      // Bolu Matcha Interaktif (Ketuk untuk Ganti Varian Bolu Matcha!)
+      const cakeBtn = qs("#cakeBtn"), cakeSvg = qs("#cakeSvg"), cakeTag = qs("#cakeTag");
+      let cakeIdx = 0;
+      if (cakeBtn && cakeSvg) {
+        cakeBtn.addEventListener("click", () => {
+          cakeIdx = (cakeIdx + 1) % CAFE_CONFIG.cakes.length;
+          const c = CAFE_CONFIG.cakes[cakeIdx];
+          cakeSvg.innerHTML = c.svg;
+          if (cakeTag) cakeTag.textContent = c.tag;
+          drinkName.textContent = c.name;
+          drinkNote.textContent = c.note;
+          burstMatchaSparkles(20);
+        });
+      }
+
+      // Bar Tasting Matcha & Bolu Matcha Interaktif
+      qsa(".tasting-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          qsa(".tasting-pill").forEach((p) => p.classList.remove("is-picked"));
+          pill.classList.add("is-picked");
+          drinkName.textContent = pill.dataset.title;
+          drinkNote.textContent = pill.dataset.note;
+          burstMatchaSparkles(16);
+        });
+      });
+
+      // Audio
+      const bgMusic = qs("#bgMusic"), heroPlayBtn = qs("#heroPlayBtn");
+      const musicFab = qs("#musicFab"), musicFabDot = qs("#musicFabDot"), musicFabStatus = qs("#musicFabStatus");
+      let isPlaying = false;
+      function syncMusic() {
+        musicFab.setAttribute("aria-pressed", String(isPlaying));
+        musicFabDot.textContent = isPlaying ? "❚❚" : "▶";
+        musicFabStatus.textContent = isPlaying ? "Diputar" : "Putar Lagu";
+        heroPlayBtn.textContent = isPlaying ? "Jeda Lagu Kafe" : "Putar Lagu Kafe";
+      }
+      async function startMusicIfPaused() {
+        if (isPlaying) return;
+        try { bgMusic.volume = 0.72; await bgMusic.play(); isPlaying = true; } catch (_) { isPlaying = false; }
+        syncMusic();
+      }
+      async function toggleMusic() {
+        if (isPlaying) { bgMusic.pause(); isPlaying = false; }
+        else { try { bgMusic.volume = 0.72; await bgMusic.play(); isPlaying = true; } catch (_) { isPlaying = false; } }
+        syncMusic();
+      }
+      heroPlayBtn.addEventListener("click", toggleMusic);
+      musicFab.addEventListener("click", toggleMusic);
+
+      /* =======================================================================
+         STORYTELLING COUNTER ORDER + AKSI CETAK STRUK + SINKRONISASI HALAMAN
+         ======================================================================= */
+      const orderState = {
+        drinkIdx: 1,
+        drinkName: "Iced Matcha Oat Latte",
+        sweetness: "Less Sugar (kamu udah manis)",
+        cakeIdx: 0,
+        cakeName: "Bolu Gulung Matcha Krim"
+      };
+
+      const storyOverlay = qs("#cafeStoryOverlay");
+      const storyStep1 = qs("#storyStep1"), storyStep2 = qs("#storyStep2"), storyStep3 = qs("#storyStep3");
+      const customDrinkInput = qs("#customDrinkInput");
+      const brewIcon = qs("#brewIcon"), brewFill = qs("#brewFill"), brewStatus = qs("#brewStatus"), brewSummary = qs("#brewSummary");
+      const heroOrderPill = qs("#heroOrderPill");
+      const receiptPaper = qs("#receiptPaper"), receiptToast = qs("#receiptToast");
+      const rcDrinkRow = qs("#rcDrinkRow"), rcSweetRow = qs("#rcSweetRow"), rcCakeRow = qs("#rcCakeRow");
+      let letterTwApi = null;
+
+      function showStoryStep(stepEl) {
+        [storyStep1, storyStep2, storyStep3].forEach((el) => el && el.classList.toggle("is-active", el === stepEl));
+      }
+
+      function shortSweetTag(sweet) {
+        if (/less/i.test(sweet)) return "LESS SUGAR";
+        if (/extra/i.test(sweet)) return "EXTRA SWEET";
+        return "NORMAL SWEET";
+      }
+
+      function triggerReceiptPrint(showMessage) {
+        if (!receiptPaper) return;
+        receiptPaper.classList.remove("is-printing");
+        void receiptPaper.offsetWidth;
+        receiptPaper.classList.add("is-printing");
+        if (showMessage && receiptToast) {
+          receiptToast.textContent = "🖨️ Struk Order #22 berhasil dicetak ulang!";
+          burstMatchaSparkles(18);
+          setTimeout(() => { if (receiptToast.textContent.includes("dicetak")) receiptToast.textContent = ""; }, 3200);
+        }
+      }
+
+      function applyOrderToPage() {
+        const d = CAFE_CONFIG.drinks[orderState.drinkIdx] || CAFE_CONFIG.drinks[0];
+        const c = CAFE_CONFIG.cakes[orderState.cakeIdx] || CAFE_CONFIG.cakes[0];
+
+        // 1. Sinkronkan Meja Kafe Hero
+        drinkIdx = orderState.drinkIdx;
+        cakeIdx = orderState.cakeIdx;
+        if (cupDrink) cupDrink.className = `cup-drink ${d.cls}`.trim();
+        if (cupTag) cupTag.textContent = d.tag;
+        if (cakeSvg) cakeSvg.innerHTML = c.svg;
+        if (cakeTag) cakeTag.textContent = c.tag;
+        if (heroOrderPill) heroOrderPill.textContent = `🍵 Meja #22 · ${orderState.drinkName} & ${c.tag}`;
+        if (drinkName) drinkName.textContent = `${orderState.drinkName} & ${orderState.cakeName}`;
+        if (drinkNote) drinkNote.textContent = `“Disajikan khusus oleh Pacar Kamu (${orderState.sweetness}) — ketuk minuman atau bolu di atas untuk bermain!”`;
+
+        // 2. Sinkronkan Struk Kafe #22
+        if (rcDrinkRow) rcDrinkRow.textContent = `1x ${orderState.drinkName}`;
+        if (rcSweetRow) rcSweetRow.textContent = shortSweetTag(orderState.sweetness);
+        if (rcCakeRow) rcCakeRow.textContent = `1x ${orderState.cakeName}`;
+
+        // 3. Sinkronkan Kalimat Pembuka Surat Ucapan (Typewriter)
+        const personalizedFirst = `Selamat ulang tahun yang ke-${CAFE_CONFIG.age}, ${CAFE_CONFIG.recipientName}. Sambil menikmati ${orderState.drinkName} (${orderState.sweetness}) dan ${orderState.cakeName}, semoga kamu selalu ingat kalau tempat paling nyaman buat duduk lama sambil bercerita tentang apa saja selalu ada di dekatmu.`;
+        const firstPara = qs("#coasterFirstPara");
+        if (firstPara) firstPara.textContent = personalizedFirst;
+        if (letterTwApi) letterTwApi.syncFirstParagraph(personalizedFirst);
+      }
+
+      // Pilihan Menu di Counter (Step 2)
+      qsa("#drinkChoiceGrid .choice-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          qsa("#drinkChoiceGrid .choice-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          orderState.drinkIdx = Number(btn.dataset.drinkIdx || 0);
+          orderState.drinkName = btn.dataset.drinkLabel || "Iced Matcha Oat Latte";
+          if (customDrinkInput) customDrinkInput.value = "";
+        });
+      });
+
+      qsa("#sweetChoiceRow .choice-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          qsa("#sweetChoiceRow .choice-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          orderState.sweetness = btn.dataset.sweet || "Less Sugar (kamu udah manis)";
+        });
+      });
+
+      qsa("#cakeChoiceRow .choice-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          qsa("#cakeChoiceRow .choice-chip").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          orderState.cakeIdx = Number(btn.dataset.cakeIdx || 0);
+          orderState.cakeName = btn.dataset.cakeLabel || "Bolu Gulung Matcha Krim";
+        });
+      });
+
+      function closeStoryOverlay() {
+        if (storyOverlay) storyOverlay.classList.add("is-hidden");
+        document.body.classList.remove("lock-scroll");
+        burstMatchaSparkles(34);
+      }
+
+      if (qs("#storyEnterBtn")) {
+        qs("#storyEnterBtn").addEventListener("click", () => {
+          startMusicIfPaused();
+          showStoryStep(storyStep2);
+        });
+      }
+
+      if (qs("#storySkipBtn")) {
+        qs("#storySkipBtn").addEventListener("click", () => {
+          startMusicIfPaused();
+          applyOrderToPage();
+          closeStoryOverlay();
+        });
+      }
+
+      if (qs("#storyOrderBtn")) {
+        qs("#storyOrderBtn").addEventListener("click", () => {
+          startMusicIfPaused();
+          const customVal = customDrinkInput ? customDrinkInput.value.trim() : "";
+          if (customVal) orderState.drinkName = customVal;
+          applyOrderToPage();
+          showStoryStep(storyStep3);
+
+          const stages = [
+            { icon: "🍵", pct: 26, text: "Mengocok bubuk matcha dengan chasen bambu..." },
+            { icon: "🧋", pct: 56, text: `Menuang ${orderState.drinkName} (${shortSweetTag(orderState.sweetness).toLowerCase()})...` },
+            { icon: "🍰", pct: 84, text: `Menata ${orderState.cakeName} & lilin kecil 22...` },
+            { icon: "✨", pct: 100, text: "Ding! Pesanan Meja #22 siap disajikan untuk Sayang!" }
+          ];
+          if (brewSummary) brewSummary.textContent = `${orderState.drinkName} · ${orderState.cakeName}`;
+          if (brewFill) brewFill.style.width = "10%";
+
+          stages.forEach((st, idx) => {
+            setTimeout(() => {
+              if (brewIcon) brewIcon.textContent = st.icon;
+              if (brewFill) brewFill.style.width = `${st.pct}%`;
+              if (brewStatus) brewStatus.textContent = st.text;
+              if (idx === stages.length - 1) burstMatchaSparkles(26);
+            }, idx * 640);
+          });
+
+          setTimeout(() => {
+            closeStoryOverlay();
+          }, stages.length * 640 + 420);
+        });
+      }
+
+      if (qs("#reorderStoryBtn")) {
+        qs("#reorderStoryBtn").addEventListener("click", () => {
+          showStoryStep(storyStep2);
+          if (storyOverlay) storyOverlay.classList.remove("is-hidden");
+          document.body.classList.add("lock-scroll");
+        });
+      }
+
+      // Auto-animasi Cetak Struk saat bagian Struk pertama kali terlihat di layar
+      let receiptPrintedOnce = false;
+      if (receiptPaper && "IntersectionObserver" in window) {
+        const rio = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting) && !receiptPrintedOnce && !document.body.classList.contains("lock-scroll")) {
+            receiptPrintedOnce = true;
+            triggerReceiptPrint(false);
+            rio.disconnect();
+          }
+        }, { threshold: 0.25 });
+        rio.observe(receiptPaper);
+      }
+
+      if (qs("#reprintReceiptBtn")) {
+        qs("#reprintReceiptBtn").addEventListener("click", () => {
+          receiptPrintedOnce = true;
+          triggerReceiptPrint(true);
+        });
+      }
+
+      // Simpan Struk Kafe sebagai PNG (Canvas Thermal Receipt)
+      if (qs("#downloadReceiptBtn")) {
+        qs("#downloadReceiptBtn").addEventListener("click", () => {
+          const w = 640, h = 920;
+          const cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext("2d");
+
+          // Background oat cream
+          ctx.fillStyle = "#f4ede3";
+          ctx.fillRect(0, 0, w, h);
+
+          // Kertas struk putih dengan bayangan lembut
+          const rx = 54, ry = 44, rw = w - 108, rh = h - 88;
+          ctx.save();
+          ctx.shadowColor = "rgba(56, 40, 26, 0.14)";
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 10;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + rw, ry);
+          ctx.lineTo(rx + rw, ry + rh - 14);
+          // Pinggiran bergerigi bawah struk
+          const teeth = 24, twStep = rw / teeth;
+          for (let i = teeth; i >= 0; i--) {
+            const tx = rx + i * twStep;
+            const ty = ry + rh - (i % 2 === 0 ? 14 : 0);
+            ctx.lineTo(tx, ty);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Header Struk
+          ctx.fillStyle = "#2c221c";
+          ctx.textAlign = "center";
+          ctx.font = "bold 26px monospace";
+          ctx.fillText("CAFÉ SAYANG · ORDER #22", w / 2, 108);
+          ctx.fillStyle = "#7a685b";
+          ctx.font = "16px monospace";
+          ctx.fillText("20 JANUARI · BARISTA: PACAR KAMU", w / 2, 138);
+
+          // Garis putus-putus
+          function drawDashed(y) {
+            ctx.save();
+            ctx.setLineDash([7, 6]);
+            ctx.strokeStyle = "rgba(44, 34, 28, 0.28)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(rx + 30, y);
+            ctx.lineTo(rx + rw - 30, y);
+            ctx.stroke();
+            ctx.restore();
+          }
+          drawDashed(164);
+
+          // Badge Pesanan
+          ctx.fillStyle = "#537255";
+          ctx.textAlign = "left";
+          ctx.font = "bold 15px monospace";
+          ctx.fillText("PESANAN COUNTER SAYANG", rx + 32, 200);
+
+          const rows = [
+            [`1x ${orderState.drinkName}`, shortSweetTag(orderState.sweetness)],
+            [`1x ${orderState.cakeName}`, "GRATIS ✦"],
+            null,
+            ["1x Senyum Paling Manis", "100%"],
+            ["1x Obrolan Hangat Berjam-jam", "TAK TERHINGGA"],
+            ["1x Rasa Tenang Saat Bersama", "SELALU"],
+            ["1x Doa Sehat & Bahagia", "TIAP HARI"],
+            ["1x Usia Baru ke-22", "SPESIAL"]
+          ];
+
+          let y = 244;
+          rows.forEach((row) => {
+            if (!row) {
+              drawDashed(y - 16);
+              y += 22;
+              return;
+            }
+            const left = row[0].length > 30 ? row[0].slice(0, 29) + "…" : row[0];
+            ctx.fillStyle = "#2c221c";
+            ctx.textAlign = "left";
+            ctx.font = "17px monospace";
+            ctx.fillText(left, rx + 32, y);
+            ctx.fillStyle = "#537255";
+            ctx.textAlign = "right";
+            ctx.font = "bold 17px monospace";
+            ctx.fillText(row[1], rx + rw - 32, y);
+            y += 48;
+          });
+
+          drawDashed(y - 8);
+          y += 38;
+          ctx.fillStyle = "#2c221c";
+          ctx.textAlign = "left";
+          ctx.font = "bold 22px monospace";
+          ctx.fillText("TOTAL", rx + 32, y);
+          ctx.fillStyle = "#537255";
+          ctx.textAlign = "right";
+          ctx.fillText("PAID WITH LOVE", rx + rw - 32, y);
+
+          // Barcode
+          const bx = rx + 96, bw = rw - 192, by = y + 36;
+          ctx.fillStyle = "#2c221c";
+          for (let px = 0; px < bw; px += 7) {
+            const barW = (px % 21 === 0) ? 4 : (px % 14 === 0 ? 3 : 2);
+            ctx.fillRect(bx + px, by, barW, 44);
+          }
+          ctx.fillStyle = "#7a685b";
+          ctx.textAlign = "center";
+          ctx.font = "14px monospace";
+          ctx.fillText("TABLE-022 · 20-01 · HAPPY 22ND BIRTHDAY", w / 2, by + 70);
+
+          const link = document.createElement("a");
+          link.download = "struk-cafe-sayang-22.png";
+          link.href = cv.toDataURL("image/png");
+          link.click();
+
+          if (receiptToast) {
+            receiptToast.textContent = "⬇ Struk Order #22 berhasil disimpan sebagai PNG!";
+            burstMatchaSparkles(22);
+            setTimeout(() => { if (receiptToast.textContent.includes("disimpan")) receiptToast.textContent = ""; }, 3200);
+          }
+        });
+      }
+
+      // Galeri
+      const track = qs("#cafeTrack"), dots = qs("#cafeDots");
+      let activeList = CAFE_CONFIG.personalPhotos;
+
+      function renderGallery(tab) {
+        activeList = tab === "personal" ? CAFE_CONFIG.personalPhotos : CAFE_CONFIG.togetherPhotos;
+        qsa(".cafe-tab").forEach((t) => {
+          const on = t.dataset.tab === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        track.innerHTML = ""; dots.innerHTML = ""; track.scrollLeft = 0;
+
+        activeList.forEach((item, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "cafe-photo-card";
+          btn.innerHTML = `
+            <div class="cafe-photo"><img src="${esc(item.file)}" alt="${esc(item.title)}" loading="lazy" /></div>
+            <p class="cafe-meta">${esc(item.label)}</p>
+            <h3 class="cafe-title">${esc(item.title)}</h3>
+            <p class="cafe-cap">${esc(item.caption)}</p>
+          `;
+          btn.addEventListener("click", () => openLightbox(activeList, i));
+          track.appendChild(btn);
+
+          const d = document.createElement("button");
+          d.type = "button"; d.className = `dot${i === 0 ? " is-active" : ""}`;
+          d.addEventListener("click", () => btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+          dots.appendChild(d);
+        });
+      }
+
+      track.addEventListener("scroll", () => {
+        const cards = Array.from(track.children);
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, min = Infinity;
+        cards.forEach((c, i) => {
+          const dist = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
+          if (dist < min) { min = dist; best = i; }
+        });
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle("is-active", i === best));
+      }, { passive: true });
+
+      qsa(".cafe-tab").forEach((t) => t.addEventListener("click", () => renderGallery(t.dataset.tab)));
+      renderGallery("personal");
+
+      // Lightbox
+      const lb = qs("#lightbox"), lbImgWrap = qs("#lbImgWrap"), lbImg = qs("#lbImg");
+      const lbMeta = qs("#lbMeta"), lbTitle = qs("#lbTitle"), lbDesc = qs("#lbDesc"), lbCount = qs("#lbCount");
+      let lbList = activeList, lbIdx = 0;
+
+      function updateLb() {
+        const it = lbList[lbIdx];
+        lbImg.src = it.file; lbImg.alt = it.title;
+        lbMeta.textContent = it.label; lbTitle.textContent = it.title; lbDesc.textContent = it.caption;
+        lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+      }
+      function openLightbox(list, idx) { lbList = list; lbIdx = idx; updateLb(); lb.classList.add("is-open"); document.body.classList.add("lock-scroll"); }
+      function closeLb() { lb.classList.remove("is-open"); document.body.classList.remove("lock-scroll"); }
+      function stepLb(delta) {
+        lbImgWrap.style.opacity = "0";
+        lbImgWrap.style.transform = `translateX(${delta > 0 ? -36 : 36}px)`;
+        setTimeout(() => {
+          lbIdx = (lbIdx + delta + lbList.length) % lbList.length;
+          updateLb();
+          lbImgWrap.classList.add("is-dragging");
+          lbImgWrap.style.transform = `translateX(${delta > 0 ? 36 : -36}px)`;
+          void lbImgWrap.offsetWidth;
+          lbImgWrap.classList.remove("is-dragging");
+          lbImgWrap.style.transform = "translateX(0)";
+          lbImgWrap.style.opacity = "1";
+        }, 160);
+      }
+
+      qs("#lbClose").addEventListener("click", closeLb);
+      qs("#lbPrev").addEventListener("click", () => stepLb(-1));
+      qs("#lbNext").addEventListener("click", () => stepLb(1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+
+      let sx = 0;
+      lbImgWrap.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      lbImgWrap.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Wish
+      const wishForm = qs("#wishForm"), wishInput = qs("#wishInput"), wishError = qs("#wishError");
+      const wishDone = qs("#wishDone"), wishDoneQuote = qs("#wishDoneQuote"), waWishLink = qs("#waWishLink");
+      wishForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+        if (!text) { wishError.classList.add("is-visible"); wishInput.focus(); return; }
+        wishError.classList.remove("is-visible");
+        wishDoneQuote.textContent = `“${text}”`;
+        const phone = CAFE_CONFIG.whatsappNumber.replace(/\D/g, "");
+        const msg = `Hai ${CAFE_CONFIG.senderName}, ini pesanan kafe & wish ulang tahunku ke-${CAFE_CONFIG.age}:\n\n🍵 Pesanan: ${orderState.drinkName} (${orderState.sweetness}) + ${orderState.cakeName}\n✨ Wish: "${text}"\n\n— ${CAFE_CONFIG.recipientName}`;
+        waWishLink.href = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        wishForm.style.display = "none";
+        wishDone.classList.add("is-visible");
+        burstMatchaSparkles(42);
+      });
+      qs("#editWishBtn").addEventListener("click", () => {
+        wishDone.classList.remove("is-visible"); wishForm.style.display = "block"; wishInput.focus();
+      });
+
+      /* =======================================================================
+         ANIMASI TYPEWRITER KARTU UCAPAN
+         ======================================================================= */
+      (function initLetterTypewriter() {
+        const card = document.querySelector(".coaster-letter");
+        if (!card) return;
+        const targets = [
+          ...card.querySelectorAll(".coaster-sal"),
+          ...card.querySelectorAll(".coaster-body p")
+        ];
+        if (!targets.length) return;
+        const texts = targets.map((el) => el.textContent.replace(/\s+/g, " ").trim());
+
+        const bar = document.createElement("div");
+        bar.className = "tw-bar";
+        bar.innerHTML = '<span class="tw-status">Menyiapkan kartu ucapan...</span><button type="button" class="tw-btn">Tampilkan Semua</button>';
+        card.appendChild(bar);
+        const statusEl = bar.querySelector(".tw-status");
+        const btnEl = bar.querySelector(".tw-btn");
+
+        let timerId = null, isTyping = false, hasStarted = false, isDone = false, pIdx = 0, cIdx = 0;
+
+        function clearTimer() { if (timerId) { clearTimeout(timerId); timerId = null; } }
+
+        function prepareBlank() {
+          clearTimer();
+          targets.forEach((el, idx) => {
+            el.classList.remove("tw-typing");
+            el.textContent = "";
+            if (idx > 0) el.classList.add("tw-pending");
+            else { el.classList.remove("tw-pending"); el.style.minHeight = "1.4em"; }
+          });
+          statusEl.textContent = "Menunggu kartu terbuka...";
+          btnEl.textContent = "Tampilkan Semua";
+        }
+
+        function finishInstant() {
+          clearTimer();
+          isTyping = false; hasStarted = true; isDone = true;
+          targets.forEach((el, idx) => {
+            el.classList.remove("tw-pending", "tw-typing");
+            el.style.minHeight = "";
+            el.textContent = texts[idx];
+          });
+          statusEl.textContent = "Selesai diketik ✦";
+          btnEl.textContent = "↻ Putar Ulang Ketikan";
+        }
+
+        function step() {
+          if (!isTyping) return;
+          const el = targets[pIdx];
+          const full = texts[pIdx];
+          el.classList.remove("tw-pending");
+          el.classList.add("tw-typing");
+          if (cIdx < full.length) {
+            cIdx++;
+            el.textContent = full.slice(0, cIdx);
+            const ch = full[cIdx - 1];
+            let delay = 22;
+            if (ch === "," || ch === ";" || ch === ":") delay = 115;
+            else if (ch === "." || ch === "!" || ch === "?" || ch === "—") delay = 220;
+            timerId = setTimeout(step, delay);
+          } else {
+            el.classList.remove("tw-typing");
+            el.style.minHeight = "";
+            pIdx++; cIdx = 0;
+            if (pIdx < targets.length) {
+              timerId = setTimeout(step, 300);
+            } else {
+              isTyping = false; isDone = true;
+              statusEl.textContent = "Selesai diketik ✦";
+              btnEl.textContent = "↻ Putar Ulang Ketikan";
+            }
+          }
+        }
+
+        function startTyping(forceRestart) {
+          if (!forceRestart && (isTyping || isDone)) return;
+          prepareBlank();
+          isTyping = true; hasStarted = true; isDone = false; pIdx = 0; cIdx = 0;
+          statusEl.textContent = "Mengetik ucapan...";
+          btnEl.textContent = "Tampilkan Semua";
+          step();
+        }
+
+        btnEl.addEventListener("click", () => {
+          if (isTyping || !isDone) finishInstant();
+          else startTyping(true);
+        });
+
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishInstant();
+          return;
+        }
+
+        prepareBlank();
+        const canStartNow = () => !document.body.classList.contains("lock-scroll");
+        const isInView = () => {
+          const r = card.getBoundingClientRect();
+          return r.top < window.innerHeight * 0.9 && r.bottom > 40;
+        };
+        const tryStart = () => { if (!hasStarted && canStartNow() && isInView()) startTyping(false); };
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              tryStart();
+              if (hasStarted) io.disconnect();
+            }
+          }, { threshold: 0.16 });
+          io.observe(card);
+        }
+        const bodyMo = new MutationObserver(() => {
+          tryStart();
+          if (hasStarted) bodyMo.disconnect();
+        });
+        bodyMo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+        const onScroll = () => {
+          tryStart();
+          if (hasStarted) window.removeEventListener("scroll", onScroll);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        tryStart();
+
+        letterTwApi = {
+          syncFirstParagraph(newText) {
+            if (targets.length > 1) {
+              texts[1] = newText;
+              if (isDone) targets[1].textContent = newText;
+            }
+          }
+        };
+      })();
+    })();
+  </script>
+</body>
+</html>
